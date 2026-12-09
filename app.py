@@ -34,3 +34,17 @@ col1, col2, col3 = st.columns(3)
 col1.metric("Total Revenue", f"€{total_revenue:,.2f}")
 col2.metric("Number of Orders", number_of_orders)
 col3.metric("Average Order Value", f"€{average_order_value:,.2f}")
+
+# today date
+df["date"] = (
+    pd.Timestamp.now(tz="Europe/Berlin").normalize().tz_localize(None) #current time norma将时间归零
+    - pd.to_timedelta(df["days_ago"] + 1, unit="D") # pd 将天数转化为时间差
+)
+
+# calculate daily revenue
+daily_revenue = df.groupby("date")["revenue"].sum() # gro按日期对订单分组
+
+# line chart
+st.subheader("Daily Revenue - Last 30 Days")
+st.line_chart(daily_revenue)
+
