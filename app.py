@@ -10,8 +10,27 @@ st.set_page_config(
 st.title("E-Commerce KPI Dashboard")
 # read data
 df = pd.read_csv("orders.csv")
-# show data
-st.subheader("Order Data") # show little headtitle
-st.dataframe(df) # show order num
-# Show number of records
-st.write("Total records:", len(df)) # len-count number
+
+# Select yesterday order
+yesterday = df[df["days_ago"] == 0]
+# - 0 yesterday, 1 the day before yesterday
+
+# calculate KPIs
+total_revenue = yesterday["revenue"].sum()
+number_of_orders = yesterday["order_id"].nunique()
+
+average_order_value = (
+    total_revenue / number_of_orders
+    if number_of_orders > 0 else 0
+)
+# nunique() count different order
+
+# display
+st.subheader("Yesterday's Performance")
+
+col1, col2, col3 = st.columns(3)
+# 三个并排的数据
+
+col1.metric("Total Revenue", f"€{total_revenue:,.2f}")
+col2.metric("Number of Orders", number_of_orders)
+col3.metric("Average Order Value", f"€{average_order_value:,.2f}")
