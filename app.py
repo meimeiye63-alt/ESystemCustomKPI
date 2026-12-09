@@ -11,6 +11,21 @@ st.title("E-Commerce KPI Dashboard")
 # read data
 df = pd.read_csv("orders.csv")
 
+# region filter
+regions = ["All Regions"] + sorted(df["region"].unique().tolist())
+# uni获取所有不同地区
+# toli change region --> table
+# sorted 按字母排列
+
+selected_region = st.selectbox("Select Region", regions)
+# sele 下拉
+
+
+# data by selected region
+if selected_region != "All Regions":
+    df = df[df["region"] == selected_region].copy()
+
+
 # Select yesterday order
 yesterday = df[df["days_ago"] == 0]
 # - 0 yesterday, 1 the day before yesterday
