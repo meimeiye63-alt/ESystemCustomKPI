@@ -48,3 +48,10 @@ daily_revenue = df.groupby("date")["revenue"].sum() # gro按日期对订单分�
 st.subheader("Daily Revenue - Last 30 Days")
 st.line_chart(daily_revenue)
 
+# calculate revenue by product category
+category_revenue = yesterday.groupby("category")["revenue"].sum() # 每个类别的销售总额
+
+# bar chart
+st.subheader("Yesterday's Revenue by Product Category")
+st.bar_chart(category_revenue)
+
